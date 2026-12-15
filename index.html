@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>เฮง ข้าวต้มราชพฤกษ์ | Heng Khaotom</title>
+    <meta name="description" content="สำรวจเมนูอาหารไทย–จีน เฮง ข้าวต้มราชพฤกษ์ พร้อมข้อมูลวันหยุดและแผนที่ร้าน">
+    <link rel="icon" href="assets/logo.jpg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="nav"><a href="#home" class="brand" onclick="showStore()"><img id="logo" alt="โลโก้ร้าน">
+                <div>เฮง ข้าวต้มราชพฤกษ์<small>HENG KHAOTOM RATCHAPHRUEK</small></div>
+            </a>
+            <nav><a href="#home" onclick="showStore()">หน้าแรก</a><a href="#menu" onclick="showStore()">เมนูอาหาร</a><a
+                    href="#contact" onclick="showStore()">ติดต่อ / แผนที่</a></nav><button class="btn ghost small"
+                onclick="showAdmin()">จัดการร้าน</button>
+        </div>
+    </header>
+    <main id="store">
+        <section id="home" class="hero">
+            <div class="hero-inner">
+                <div>
+                    <div class="eyebrow">兴记 粥铺 · EST. 2020</div>
+                    <h1>เฮง ข้าวต้ม<span>ราชพฤกษ์</span></h1>
+                    <p>รสชาติไทย–จีน อาหารจานโปรดสำหรับทุกคน<br>อิ่มอร่อยกับข้าวต้มและกับข้าวหลากหลาย</p>
+                    <div class="actions"><a class="btn" href="#menu">สำรวจเมนูอาหาร　›</a><a class="btn ghost"
+                            href="https://maps.app.goo.gl/tqcGZKytQtzz5XAf9?g_st=ic" target="_blank"
+                            rel="noopener">นำทางไปร้าน ↗</a></div>
+                </div>
+                <div class="hero-art"><img class="mainfood" id="hero1" alt="ไข่ตุ๋นหม้อไฟ"><img class="secondfood"
+                        id="hero2" alt="ปลากระพงทอดน้ำปลา">
+                    <div class="seal">SINCE<strong>2020</strong>HENG</div>
+                </div>
+            </div>
+        </section>
+        <div class="banner">
+            <div class="wrap"><span>◆　อาหารไทย–จีน • เมนูหลากหลาย</span><span class="muted"
+                    id="holidayBanner"></span><span>ราชพฤกษ์　◆</span></div>
+        </div>
+        <section class="wrap">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">CHEF'S SELECTION</div>
+                    <h2>เมนูแนะนำ</h2>
+                </div>
+                <p>ภาพประกอบอาหารสร้างด้วย AI</p>
+            </div>
+            <div id="featured" class="featured"></div>
+        </section>
+        <section class="menu-area" id="menu">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">EXPLORE OUR MENU</div>
+                        <h2>ทุกจาน ทุกความอร่อย</h2>
+                    </div><button class="btn ghost small" onclick="showPages()">ดูเล่มเมนูต้นฉบับ</button>
+                </div>
+                <div class="tabs" id="cats"></div>
+                <div class="tools"><input class="search" id="search" placeholder="ค้นหาชื่ออาหาร เช่น กุ้ง ต้มยำ"
+                        oninput="renderMenu()"><select id="sort" onchange="renderMenu()">
+                        <option value="default">เรียงตามเมนู</option>
+                        <option value="low">ราคาต่ำ → สูง</option>
+                        <option value="high">ราคาสูง → ต่ำ</option>
+                    </select></div>
+                <p class="photo-credit">ภาพประกอบอาหารสร้างด้วย AI • รูปลักษณ์จริงอาจแตกต่าง</p>
+                <p class="muted" id="resultCount"></p>
+                <div class="grid" id="menuGrid"></div>
+            </div>
+        </section>
+        <section id="contact" class="wrap">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">VISIT US</div>
+                    <h2>พบกันที่เฮง</h2>
+                </div>
+            </div>
+            <div class="info">
+                <div class="panel">
+                    <h3>วันและเวลาให้บริการ</h3>
+                    <p id="hoursText"></p>
+                    <p id="holidayText"></p><a class="btn" href="https://maps.app.goo.gl/tqcGZKytQtzz5XAf9?g_st=ic"
+                        target="_blank" rel="noopener">เปิด Google Maps ↗</a>
+                </div>
+                <div class="panel">
+                    <h3>ติดตามร้าน</h3>
+                    <p>Facebook: เฮง ข้าวต้มราชพฤกษ์</p><a class="btn ghost"
+                        href="https://www.facebook.com/search/pages/?q=เฮง%20ข้าวต้มราชพฤกษ์" target="_blank"
+                        rel="noopener">ค้นหาเพจ Facebook ↗</a>
+                    <p class="muted">ภาพอาหารสร้างด้วย AI เพื่อประกอบเมนู • รูปลักษณ์จริงอาจแตกต่าง
+                        โปรดตรวจสอบราคาและรายการกับร้านก่อนสั่งจริง</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <section id="admin" class="admin" hidden>
+        <div class="admin-head">
+            <div>
+                <div class="eyebrow">HENG MANAGEMENT STUDIO</div>
+                <h1>ระบบจัดการร้าน</h1>
+            </div><button class="btn ghost" onclick="showStore()">กลับหน้าร้าน</button>
+        </div>
+        <div class="notice">โหมดทดลอง: ไม่มีระบบล็อกอินจริง ข้อมูลเก็บเฉพาะในเบราว์เซอร์นี้ ไม่ส่งไปยังร้านอาหาร</div>
+        <div id="stats" class="stats"></div>
+        <div class="tabs" id="adminTabs"></div>
+        <div class="admin-panel" id="adminContent"></div>
+    </section>
+    <footer class="footer">เฮง ข้าวต้มราชพฤกษ์ · SINCE 2020<br>เว็บไซต์ต้นแบบสำหรับทดลองระบบ · ไม่รับออเดอร์จริง
+    </footer><button class="btn floating" id="cartButton" onclick="showCart()">ตะกร้า · 0</button>
+    <div id="overlay" class="overlay" hidden onclick="if(event.target===this)closeModal()">
+        <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+    </div>
+    <div class="toast" id="toast" hidden role="status"></div>
+    <script src="js/menu-data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
